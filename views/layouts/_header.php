@@ -11,7 +11,7 @@ use yii\helpers\Html;
 $items = [
     [
         'label' => 'Главная',
-        'url' => ['/site/index'],
+        'url' => ['/site/index'],  
     ],
     [
         'label' => 'Логин',
