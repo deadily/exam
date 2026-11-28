@@ -13,6 +13,7 @@ use yii\base\Security;
  *
  * @property-read User|null $user
  *
+ * **/
 class LoginForm extends Model
 {
     public string $username = '';
@@ -28,6 +29,7 @@ class LoginForm extends Model
     /**
      * @return array the validation rules.
      */
+    
     public function rules(): array
     {
         return [
@@ -52,8 +54,8 @@ class LoginForm extends Model
         if (!$this->hasErrors()) {
             $user = $this->getUser();
 
-            if (!$user || !$this->security->validatePassword($this->password, $user->passwordHash)) {
-                $this->addError($attribute, 'Incorrect username or password.');
+            if (!$user || !$user->validatePassword($this->password)) {
+                $this->addError($attribute, 'Неверный пароль.');
             }
         }
     }
@@ -84,5 +86,13 @@ class LoginForm extends Model
         }
 
         return $this->_user;
+    }
+
+    public function attributeLabels()
+    {
+        return [
+            'password' => 'Пароль',
+            'username' => 'Логин',
+        ];
     }
 }
